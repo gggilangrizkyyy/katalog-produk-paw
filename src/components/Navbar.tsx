@@ -1,15 +1,21 @@
 /*
  * Navbar.tsx
  * -----------------------------------------------------------------------------
- * Navigasi utama: merek, tautan bagian, dan tombol kembali ke portofolio.
+ * Navigasi utama: merek, tautan bagian, penghitung favorit, dan tombol
+ * kembali ke portofolio.
  */
+
+import { HeartIcon } from './HeartIcon'
 
 interface NavbarProps {
   portfolioUrl: string
+  favoriteCount: number
 }
 
-// PROPS: portfolioUrl dikirim dari App supaya alamat website tidak ditulis ulang.
-export function Navbar({ portfolioUrl }: NavbarProps) {
+// PROPS:
+// - portfolioUrl  : alamat website portofolio
+// - favoriteCount : jumlah produk favorit, ditampilkan sebagai counter
+export function Navbar({ portfolioUrl, favoriteCount }: NavbarProps) {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
@@ -27,6 +33,19 @@ export function Navbar({ portfolioUrl }: NavbarProps) {
           <a href="#beranda">Beranda</a>
           <a href="#katalog">Katalog</a>
           <a href="#tentang">Tentang</a>
+
+          {/* Favorit: jumlahnya berasal dari state App lewat props. */}
+          <a
+            className="nav-favorites"
+            href="#katalog"
+            aria-label={`Favorit: ${favoriteCount} produk`}
+          >
+            <HeartIcon filled={favoriteCount > 0} />
+            <span>Favorit</span>
+            <span className="nav-fav-count" aria-live="polite">
+              {favoriteCount}
+            </span>
+          </a>
         </nav>
 
         <a

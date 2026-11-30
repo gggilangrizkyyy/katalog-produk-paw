@@ -8,9 +8,14 @@
 import type { Product } from '../types'
 import { formatRupiah } from '../utils/format'
 import { Badge } from './Badge'
+import { Button } from './Button'
+import { HeartIcon } from './HeartIcon'
 
 interface ProductCardProps {
   product: Product
+  isFavorite: boolean
+  onToggleFavorite: (id: number) => void
+  onOpenDetail: (product: Product) => void
 }
 
 function StarIcon() {
@@ -21,12 +26,36 @@ function StarIcon() {
   )
 }
 
-// PROPS: product dikirim dari ProductList (parent) ke ProductCard (child).
-export function ProductCard({ product }: ProductCardProps) {
+// PROPS:
+// - product         : data satu produk dari ProductList (parent)
+// - isFavorite      : apakah produk ini sudah disimpan
+// - onToggleFavorite: callback untuk menambah/menghapus favorit
+// - onOpenDetail    : callback untuk membuka modal detail
+export function ProductCard({
+  product,
+  isFavorite,
+  onToggleFavorite,
+  onOpenDetail,
+}: ProductCardProps) {
   return (
     <article className="product-card">
       <div className="product-media">
         <img src={product.image} alt={`Ilustrasi ${product.name}`} loading="lazy" />
+
+        {/* EVENT HANDLING + CONDITIONAL STYLE: tombol hati mengubah status favorit. */}
+        <button
+          type="button"
+          className={isFavorite ? 'favorite-btn is-active' : 'favorite-btn'}
+          onClick={() => onToggleFavorite(product.id)}
+          aria-pressed={isFavorite}
+          aria-label={
+            isFavorite
+              ? `Hapus ${product.name} dari favorit`
+              : `Simpan ${product.name} ke favorit`
+          }
+        >
+          <HeartIcon filled={isFavorite} size={18} />
+        </button>
       </div>
 
       <div className="product-body">
@@ -52,6 +81,15 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.inStock ? 'Tersedia' : 'Stok habis'}
           </Badge>
         </div>
+
+        <Button
+          variant="secondary"
+          size="sm"
+          className="product-detail-btn"
+          onClick={() => onOpenDetail(product)}
+        >
+          Lihat detail
+        </Button>
       </div>
     </article>
   )

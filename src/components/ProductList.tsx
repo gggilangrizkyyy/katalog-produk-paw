@@ -23,6 +23,9 @@ interface ProductListProps {
   sortBy: SortOption
   onSortChange: (value: SortOption) => void
   onReset: () => void
+  favorites: number[]
+  onToggleFavorite: (id: number) => void
+  onOpenDetail: (product: Product) => void
 }
 
 // PROPS: daftar produk yang sudah difilter dari App, ditambah nilai kontrol
@@ -38,6 +41,9 @@ export function ProductList({
   sortBy,
   onSortChange,
   onReset,
+  favorites,
+  onToggleFavorite,
+  onOpenDetail,
 }: ProductListProps) {
   const isFiltered = searchQuery.trim() !== '' || selectedCategory !== 'all'
   const showingAll = products.length === totalCount
@@ -76,7 +82,13 @@ export function ProductList({
           // LIST RENDERING: map() menghasilkan satu ProductCard per produk.
           <div className="product-grid">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                isFavorite={favorites.includes(product.id)}
+                onToggleFavorite={onToggleFavorite}
+                onOpenDetail={onOpenDetail}
+              />
             ))}
           </div>
         ) : (

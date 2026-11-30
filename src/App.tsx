@@ -5,15 +5,16 @@
  * lalu menghitung daftar produk yang ditampilkan sebelum dikirim ke ProductList.
  */
 
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { About } from './components/About'
 import type { CategoryFilterValue } from './components/CategoryFilter'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
+import { ProductDetail } from './components/ProductDetail'
 import { ProductList } from './components/ProductList'
 import { CATEGORIES, PRODUCTS } from './data/products'
-import type { SortOption } from './types'
+import type { Product, SortOption } from './types'
 
 // DATA KONSTAN: dipakai di beberapa komponen agar tidak ditulis berulang.
 const NAME = 'Gilang Rizky Ramadhan'
@@ -32,6 +33,10 @@ function App() {
     useState<CategoryFilterValue>('all')
   // 3. Pilihan urutan.
   const [sortBy, setSortBy] = useState<SortOption>('default')
+  // 4. ID produk yang disimpan sebagai favorit.
+  const [favorites, setFavorites] = useState<number[]>([])
+  // 5. Produk yang sedang dibuka di modal detail (null = modal tertutup).
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
 
   // DERIVED STATE: daftar produk dihitung ulang hanya saat filter berubah.
   // useMemo mencegah perhitungan ulang yang tidak perlu ketika App render
@@ -67,6 +72,25 @@ function App() {
     return sorted
   }, [searchQuery, selectedCategory, sortBy])
 
+  // EVENT HANDLING: tambah produk ke favorit, atau hapus jika sudah ada.
+  // useCallback menjaga fungsi tetap sama agar effect di modal tidak berulang.
+  const toggleFavorite = useCallback((id: number) => {
+    setFavorites((previous) =>
+      previous.includes(id)
+        ? previous.filter((favoriteId) => favoriteId !== id)
+        : [...previous, id],
+    )
+  }, [])
+
+  // EVENT HANDLING: buka dan tutup modal detail.
+  const openDetail = useCallback((product: Product) => {
+    setSelectedProduct(product)
+  }, [])
+
+  const closeDetail = useCallback(() => {
+    setSelectedProduct(null)
+  }, [])
+
   // EVENT HANDLING: tombol reset mengembalikan semua kontrol ke awal.
   function resetFilters() {
     setSearchQuery('')
@@ -81,7 +105,7 @@ function App() {
 
   return (
     <>
-      <Navbar portfolioUrl={PORTFOLIO_URL} />
+      <Navbar portfolioUrl={PORTFOLIO_URL} favoriteCount={favorites.length} />
 
       <main>
         <Hero
@@ -102,6 +126,9 @@ function App() {
           sortBy={sortBy}
           onSortChange={setSortBy}
           onReset={resetFilters}
+          favorites={favorites}
+          onToggleFavorite={toggleFavorite}
+          onOpenDetail={openDetail}
         />
 
         <About
@@ -118,6 +145,16 @@ function App() {
         year={YEAR}
         portfolioUrl={PORTFOLIO_URL}
         githubUrl={GITHUB_URL}
+      />
+
+      {/* Modal detail selalu ada di App, isinya mengikuti selectedProduct. */}
+      <ProductDetail
+        product={selectedProduct}
+        isFavorite={
+          selectedProduct !== null && favorites.includes(selectedProduct.id)
+        }
+        onToggleFavorite={toggleFavorite}
+        onClose={closeDetail}
       />
     </>
   )
