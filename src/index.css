@@ -618,6 +618,7 @@ img {
    -------------------------------------------------------------------------- */
 .catalog-toolbar {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   padding: 4px 0 24px;
   margin-bottom: 32px;
@@ -702,6 +703,7 @@ img {
 
 .catalog-toolbar-row {
   display: flex;
+  min-width: 0;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
@@ -709,6 +711,7 @@ img {
 
 .filter-chips {
   display: flex;
+  min-width: 0;
   flex-wrap: wrap;
   gap: 8px;
 }
