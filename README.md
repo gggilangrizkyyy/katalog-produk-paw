@@ -8,6 +8,7 @@ Dibuat oleh **Gilang Rizky Ramadhan** — NIM **1247050049**.
 
 - **Repository:** https://github.com/gggilangrizkyyy/katalog-produk-paw
 - **Demo:** https://katalog-produk-paw.vercel.app
+- **Penjelasan konsep React:** [PENJELASAN.md](PENJELASAN.md)
 
 ## Fitur
 
