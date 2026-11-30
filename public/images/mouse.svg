@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Mouse Wireless M2">
+  <rect width="400" height="300" fill="#f1f5f9" />
+  <ellipse cx="200" cy="252" rx="78" ry="12" fill="#0f172a" opacity="0.08" />
+  <path d="M200 72c-42 0-68 34-68 82v34c0 36 30 60 68 60s68-24 68-60v-34c0-48-26-82-68-82z" fill="#ffffff" stroke="#0f172a" stroke-width="6" />
+  <path d="M132 158h136" stroke="#0f172a" stroke-width="4" />
+  <rect x="190" y="104" width="20" height="38" rx="10" fill="#075985" />
+  <path d="M148 122v26" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+</svg>

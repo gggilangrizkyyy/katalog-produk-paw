@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Monitor 24 inci Full HD">
+  <rect width="400" height="300" fill="#e0f2fe" />
+  <ellipse cx="200" cy="258" rx="104" ry="12" fill="#0f172a" opacity="0.08" />
+  <rect x="70" y="64" width="260" height="150" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="6" />
+  <rect x="86" y="80" width="228" height="118" rx="4" fill="#0f172a" />
+  <rect x="102" y="96" width="70" height="10" rx="5" fill="#38bdf8" />
+  <rect x="102" y="116" width="160" height="8" rx="4" fill="#475569" />
+  <rect x="102" y="134" width="120" height="8" rx="4" fill="#475569" />
+  <rect x="102" y="164" width="90" height="20" rx="4" fill="#075985" />
+  <rect x="204" y="164" width="90" height="20" rx="4" fill="#1e293b" />
+  <path d="M200 214v30" stroke="#0f172a" stroke-width="8" stroke-linecap="round" />
+  <path d="M158 246h84" stroke="#0f172a" stroke-width="8" stroke-linecap="round" />
+</svg>

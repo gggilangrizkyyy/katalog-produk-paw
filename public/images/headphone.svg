@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Headphone Studio H1">
+  <rect width="400" height="300" fill="#e0f2fe" />
+  <ellipse cx="200" cy="252" rx="108" ry="14" fill="#0f172a" opacity="0.08" />
+  <path d="M120 178v-28c0-44 36-80 80-80s80 36 80 80v28" fill="none" stroke="#0f172a" stroke-width="10" stroke-linecap="round" />
+  <rect x="94" y="162" width="54" height="82" rx="25" fill="#ffffff" stroke="#0f172a" stroke-width="6" />
+  <rect x="252" y="162" width="54" height="82" rx="25" fill="#ffffff" stroke="#0f172a" stroke-width="6" />
+  <rect x="106" y="176" width="30" height="54" rx="15" fill="#bae6fd" stroke="#0f172a" stroke-width="4" />
+  <rect x="264" y="176" width="30" height="54" rx="15" fill="#bae6fd" stroke="#0f172a" stroke-width="4" />
+</svg>
